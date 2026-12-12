@@ -97,6 +97,7 @@ extension HouseholdService {
     @discardableResult
     func startProject(_ draft: ProjectDraft, sharedWith kids: [Member], in household: Household, by me: Member) throws -> Project {
         try requireParent(me)
+        try requireSubscription(household)
         let title = draft.title.trimmed
         guard !title.isEmpty else { throw ServiceError.invalid(String(localized: "Give the project a name.")) }
         guard !draft.tasks.isEmpty else { throw ServiceError.invalid(String(localized: "Add at least one chore to the project.")) }

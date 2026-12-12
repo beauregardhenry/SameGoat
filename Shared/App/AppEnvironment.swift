@@ -13,16 +13,20 @@ final class AppEnvironment {
     let notifier = Notifier()
     let sharedDevice = SharedDevice()
     let celebrations = Celebrations()
+    let subscriptions = Subscriptions()
     private var changeObserver: AnyCancellable?
     private var started = false
 
     private init() {
         #if LOCAL_ONLY
         persistence = PersistenceController(mode: .local)
-        service = HouseholdService(persistence: persistence, autoClaimNewMembers: true)
+        // Local builds skip the subscription unless launched with -requireSubscription, which
+        // lets the subscription screen be tried with the StoreKit test file.
+        service = HouseholdService(persistence: persistence, autoClaimNewMembers: true,
+                                   subscriptionRequired: ProcessInfo.processInfo.arguments.contains("-requireSubscription"))
         #else
         persistence = PersistenceController(mode: .cloud)
-        service = HouseholdService(persistence: persistence)
+        service = HouseholdService(persistence: persistence, subscriptionRequired: true)
         #endif
     }
 
@@ -32,6 +36,8 @@ final class AppEnvironment {
         notifier.onAction = { [weak self] action, id, note in await self?.perform(action, on: id, note: note) }
         notifier.start()
         identity.start()
+        subscriptions.onActive = { [weak self] end in self?.recordSubscription(until: end) }
+        subscriptions.start()
         changeObserver = NotificationCenter.default
             .publisher(for: .NSManagedObjectContextObjectsDidChange, object: persistence.viewContext)
             .debounce(for: .seconds(1), scheduler: DispatchQueue.main)
@@ -48,10 +54,18 @@ final class AppEnvironment {
         return (household, me)
     }
 
+    /// This Apple ID pays for the subscription: record it on the family so everyone has it.
+    private func recordSubscription(until end: Date) {
+        guard let (household, _) = currentHousehold() else { return }
+        try? service.recordSubscription(until: end, for: household)
+    }
+
     func syncNotifications() {
         guard let (household, me) = currentHousehold() else { return }
         // Tidy up anything two devices both created while offline before notifying about it.
         try? service.resolveSyncDuplicates(in: household)
+        // Covers a subscription bought before this family existed on the device.
+        if let end = subscriptions.activeUntil { try? service.recordSubscription(until: end, for: household) }
         notifier.sync(household: household, me: me)
         WidgetSnapshot.publish(household: household, me: me)
         // Lets Siri offer "I finished the dishes" with the current chore names.

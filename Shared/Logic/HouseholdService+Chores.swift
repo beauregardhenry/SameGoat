@@ -47,6 +47,7 @@ extension HouseholdService {
     func createChores(_ draft: ChoreDraft, assignees: [Member], in household: Household, by me: Member,
                       saving: Bool = true) throws -> [Chore] {
         try requireParent(me)
+        try requireSubscription(household)
         if draft.upForGrabs {
             let title = try validated(draft, assignees: [])
             let chore = try newChore(from: draft, title: title, assignee: nil, household: household)
@@ -79,6 +80,7 @@ extension HouseholdService {
     /// whose turn it is keeps it if they're still in the rotation.
     func updateChore(_ chore: Chore, with draft: ChoreDraft, assignees: [Member], by me: Member) throws {
         try requireParent(me)
+        try requireSubscription(me.household)
         guard chore.status == .todo else { throw ServiceError.invalid(String(localized: "Only chores that haven't been turned in can be edited.")) }
         if draft.upForGrabs {
             // Turning a chore into an up-for-grabs one puts it in the pool; editing one keeps its claim.

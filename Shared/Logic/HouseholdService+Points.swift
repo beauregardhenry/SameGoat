@@ -10,6 +10,7 @@ extension HouseholdService {
     @discardableResult
     func giveBonus(_ points: Int, reason: String, to kid: Member, by me: Member) throws -> PointEntry {
         try requireParent(me)
+        try requireSubscription(me.household)
         guard !kid.isParent, let household = kid.household else { throw ServiceError.invalid(String(localized: "Bonus points are for kids.")) }
         guard Self.bonusRange.contains(points) else { throw ServiceError.invalid(String(localized: "Give between 1 and 1,000 points.")) }
         let entry = try addEntry(Int32(points), kind: .bonus, reason: reason.trimmed.nilIfEmpty ?? String(localized: "Bonus"), to: kid, in: household)

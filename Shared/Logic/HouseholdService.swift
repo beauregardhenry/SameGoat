@@ -1,12 +1,16 @@
 import CoreData
 
-enum ServiceError: LocalizedError {
+enum ServiceError: LocalizedError, Equatable {
     case notAllowed(String)
     case invalid(String)
+    /// The family's subscription has run out, so adding and approving chores is paused.
+    case subscriptionNeeded
 
     var errorDescription: String? {
         switch self {
         case .notAllowed(let message), .invalid(let message): message
+        case .subscriptionNeeded:
+            String(localized: "Same Goat needs a subscription to add and finish chores. A parent can subscribe under Family.")
         }
     }
 }
@@ -19,12 +23,16 @@ final class HouseholdService: ObservableObject {
     var calendar = Calendar.current
     /// Local-only builds give every added member a stand-in sign-in so they can be tested on one device.
     var autoClaimNewMembers: Bool
+    /// Whether adding and finishing chores needs an active subscription. On in the App Store and
+    /// TestFlight builds; off in Local builds and tests unless they turn it on.
+    var subscriptionRequired: Bool
 
     var context: NSManagedObjectContext { persistence.viewContext }
 
-    init(persistence: PersistenceController, autoClaimNewMembers: Bool = false) {
+    init(persistence: PersistenceController, autoClaimNewMembers: Bool = false, subscriptionRequired: Bool = false) {
         self.persistence = persistence
         self.autoClaimNewMembers = autoClaimNewMembers
+        self.subscriptionRequired = subscriptionRequired
     }
 
     // MARK: Helpers shared by the extensions

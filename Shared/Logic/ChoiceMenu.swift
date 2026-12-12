@@ -39,6 +39,7 @@ extension HouseholdService {
     func addChoiceMenu(_ templates: [ChoreLibrary.Template], pick: Int, for kids: [Member],
                        in household: Household, by me: Member) throws -> [Chore] {
         try requireParent(me)
+        try requireSubscription(household)
         guard templates.count >= 2 else { throw ServiceError.invalid(String(localized: "Pick at least two chores to choose from.")) }
         guard (1..<templates.count).contains(pick) else {
             throw ServiceError.invalid(String(localized: "Let them choose fewer than all of them."))

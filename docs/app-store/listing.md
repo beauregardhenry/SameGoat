@@ -16,7 +16,8 @@ English, Spanish. The Spanish App Store copy is in listing-es.md; add it as the 
 and Spanish (Spain) localizations in App Store Connect.
 
 ## Age rating
-4+. No user-generated content leaves the family, no web access, no ads, no purchases.
+4+. No user-generated content leaves the family, no web access, no ads. The only purchase is the
+yearly subscription, which only a parent can start (see below).
 
 ## Promotional text (170)
 Chores, points and rewards that make kids want to help, plus projects for "guests are coming", a family board for the kitchen tablet, and a daily family mood check-in.
@@ -56,6 +57,12 @@ MADE FOR THE WHOLE FAMILY
 PRIVATE BY DESIGN
 Your family's chores, points, photos and mood check-ins live in your own iCloud account and are shared only with the people you invite. There are no ads, no tracking, no AI services and no accounts to create.
 
+ONE SUBSCRIPTION FOR THE WHOLE FAMILY
+Try Same Goat free for one month, then $19.99 a year. One subscription covers everyone in your household: every parent, every kid, every device. It renews automatically unless you turn it off in your Apple Account settings at least 24 hours before the end of the current period. If it ends, nothing is deleted; you can still see everything, and adding and approving chores picks up again when you resubscribe.
+
+Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy Policy: https://beauregardhenry.github.io/SameGoat/privacy/
+
 ## Keywords (100, comma-separated, no spaces after commas)
 chores,chore chart,allowance,kids,family,rewards,routine,mood,projects,responsibility,parenting
 
@@ -77,6 +84,18 @@ https://beauregardhenry.github.io/SameGoat/
 Data Not Collected. Household data is stored in the user's iCloud (CloudKit private and shared
 databases), which the developer can't access, so under Apple's definitions it isn't collected.
 
+## In-app purchase
+Auto-renewable subscription, group "Same Goat":
+- Reference name: Same Goat Yearly
+- Product ID: `com.samegoat.SameGoat.yearly` (must match `Subscriptions.productID`)
+- Duration: 1 year; price: $19.99 (Tier for USD 19.99)
+- Introductory offer: free, 1 month, new subscribers
+- Family Sharing: on
+- Display name: "Same Goat Yearly"; description: "Chores, points and rewards for the whole family."
+- Spanish: "Same Goat anual"; "Tareas, puntos y premios para toda la familia."
+Needs the Paid Apps Agreement, banking and tax info in App Store Connect, and a review screenshot
+of the subscription screen (Family → Subscribe).
+
 ## Notes for App Review
 Same Goat syncs a household through iCloud. To review on one device:
 1. Sign in to iCloud on the device and open the app.
@@ -86,3 +105,9 @@ Same Goat syncs a household through iCloud. To review on one device:
 4. As the parent, add a chore (or tap the lightbulb for ideas); as the kid, mark it done; as the
    parent, approve it with the check button under Review to award the points.
 Inviting a second person uses the standard iCloud sharing sheet (Family → Invite).
+
+Subscription: a new household has no subscription, so a strip along the bottom offers one. Tap
+Subscribe (or Family → Subscribe) to see the yearly plan with its free month, then subscribe with
+the sandbox account. Only the parent who subscribes pays; everyone in the household gets the full
+app through the household's iCloud record. Without a subscription the family can still see
+everything, but adding, finishing and approving chores is paused.

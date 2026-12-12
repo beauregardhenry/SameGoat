@@ -26,6 +26,7 @@ struct SameGoatApp: App {
                 .environmentObject(env.service)
                 .environmentObject(env.sharedDevice)
                 .environmentObject(env.celebrations)
+                .environmentObject(env.subscriptions)
                 .environmentObject(PersistenceBox(env.persistence))
                 .tint(Theme.accent)
                 // Rounded type everywhere, to match the Same Goat wordmark.
