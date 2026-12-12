@@ -47,6 +47,16 @@
         }
       }
     },
+    "No ads. No data trackers." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin anuncios. Sin rastreadores de datos."
+          }
+        }
+      }
+    },
     "One subscription covers everyone in %@: every parent, every kid, every device." : {
       "localizations" : {
         "es" : {

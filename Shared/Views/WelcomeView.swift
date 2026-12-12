@@ -65,6 +65,13 @@ struct WelcomeView: View {
                     Text("Assign chores, check them off, and cheer everyone on with points.")
                         .multilineTextAlignment(.center)
                         .foregroundStyle(.secondary)
+                    HStack(spacing: 6) {
+                        Image(systemName: "lock.shield").accessibilityHidden(true)
+                        Text("No ads. No data trackers.")
+                    }
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Theme.accent)
+                        .padding(.top, 4)
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 8)
