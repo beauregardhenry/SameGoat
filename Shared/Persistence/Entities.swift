@@ -106,6 +106,9 @@ final class Household: NSManagedObject, Identifiable {
     /// A vacation pause, first and last day included (start-of-day dates).
     @NSManaged var pausedFrom: Date?
     @NSManaged var pausedUntil: Date?
+    /// When the family's yearly subscription (or free trial) runs out. Written by the device of
+    /// whichever parent pays, so everyone else in the family sees it through iCloud.
+    @NSManaged var subscribedUntil: Date?
     /// Points suggested for every 5 minutes of a chore, before difficulty.
     @NSManaged var effortRate: Int16
     /// The optional features this family uses, comma-separated; nil means the basics only.

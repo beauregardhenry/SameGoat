@@ -17,6 +17,7 @@ enum SameGoatModel {
             attr("pausedUntil", .dateAttributeType),
             attr("effortRate", .integer16AttributeType, 1),
             attr("featuresRaw", .stringAttributeType),
+            attr("subscribedUntil", .dateAttributeType),
         ])
         let member = entity(Member.self, [
             attr("id", .UUIDAttributeType),

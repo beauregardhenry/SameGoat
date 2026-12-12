@@ -3,6 +3,7 @@ import CoreData
 // A chore's life after it is assigned: doing it, turning it in, and the parent's verdict.
 extension HouseholdService {
     func markComplete(_ chore: Chore, by me: Member, note: String?, photo: Data?) throws {
+        try requireSubscription(me.household)
         // Nobody had claimed it, so the kid who did it gets the credit.
         if chore.isUnclaimed, !me.isParent, chore.status == .todo { chore.assignee = me }
         // A grown-up's own chore is simply done: there's nobody to check it and no points.
@@ -133,6 +134,7 @@ extension HouseholdService {
     /// chore points are awarded. `points` overrides the chore's value (partial or bonus credit).
     func approve(_ chore: Chore, by me: Member, points: Int? = nil) throws {
         try requireParent(me)
+        try requireSubscription(me.household)
         guard chore.status == .pendingReview else { throw ServiceError.invalid(String(localized: "This chore isn't waiting for approval.")) }
         try award(chore, points: points ?? Int(chore.points), reviewer: me.name)
         try save()
@@ -159,6 +161,7 @@ extension HouseholdService {
     /// A parent sends the chore back to the kid with a note. No points are awarded.
     func reject(_ chore: Chore, by me: Member, note: String) throws {
         try requireParent(me)
+        try requireSubscription(me.household)
         guard chore.status == .pendingReview else { throw ServiceError.invalid(String(localized: "This chore isn't waiting for approval.")) }
         chore.status = .todo
         chore.reviewNote = note.trimmed.nilIfEmpty ?? String(localized: "Please take another look.")

@@ -57,6 +57,7 @@ struct FamilyView: View {
             if me.isParent {
                 Section {
                     LabeledContent("Household", value: household.displayName)
+                    SubscriptionRow(household: household, me: me)
                     if let code = household.parentCode {
                         LabeledContent("Parent code") {
                             HStack {

@@ -17,6 +17,16 @@
         }
       }
     },
+    "Ask a grown-up to subscribe so you can keep doing chores." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pide a un adulto que se suscriba para seguir haciendo tareas."
+          }
+        }
+      }
+    },
     "Drag a person to change the order." : {
       "localizations" : {
         "es" : {
@@ -27,12 +37,92 @@
         }
       }
     },
+    "Manage Subscription" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestionar suscripción"
+          }
+        }
+      }
+    },
+    "One subscription covers everyone in %@: every parent, every kid, every device." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una sola suscripción incluye a todos en %@: cada padre, cada niño, cada dispositivo."
+          }
+        }
+      }
+    },
+    "Same Goat for the whole family" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Same Goat para toda la familia"
+          }
+        }
+      }
+    },
+    "Same Goat needs a subscription to add and finish chores. A parent can subscribe under Family." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Same Goat necesita una suscripción para añadir y terminar tareas. Un padre o una madre puede suscribirse en Familia."
+          }
+        }
+      }
+    },
+    "Subscribe" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suscribirse"
+          }
+        }
+      }
+    },
+    "Subscribe to keep adding and approving chores." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suscríbete para seguir añadiendo y aprobando tareas."
+          }
+        }
+      }
+    },
+    "Subscription" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suscripción"
+          }
+        }
+      }
+    },
     "Touch and hold a person, then drag to change the order." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mantén pulsada a una persona y arrástrala para cambiar el orden."
+          }
+        }
+      }
+    },
+    "Until %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hasta el %@"
           }
         }
       }

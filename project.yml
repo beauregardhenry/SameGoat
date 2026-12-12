@@ -235,6 +235,9 @@ schemes:
         SameGoat-iOS: all
     run:
       config: Local
+      # Lets the subscription screen be tried without App Store Connect; launch with
+      # -requireSubscription to turn the subscription on in a Local build.
+      storeKitConfiguration: Config/SameGoat.storekit
   SameGoat-macOS:
     build:
       targets:
@@ -247,6 +250,9 @@ schemes:
         SameGoat-macOS: all
     run:
       config: Local
+      # Lets the subscription screen be tried without App Store Connect; launch with
+      # -requireSubscription to turn the subscription on in a Local build.
+      storeKitConfiguration: Config/SameGoat.storekit
     test:
       config: Local
       targets: [SameGoatTests]

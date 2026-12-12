@@ -58,6 +58,8 @@ struct MainView: View {
     }
     private var reviewCount: Int { pendingChores.count + pendingRedemptions.count }
 
+    @EnvironmentObject private var service: HouseholdService
+
     var body: some View {
         layout
             .celebrations(for: me)
@@ -67,8 +69,19 @@ struct MainView: View {
             }
     }
 
-    @ViewBuilder
+    /// Each section, with the subscription strip along its bottom while the family has none.
+    /// Inside the navigation stack so it never covers titles or the back button.
     private func content(_ section: AppSection) -> some View {
+        sectionView(section)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if !service.isSubscribed(household) {
+                    SubscriptionBanner(household: household, me: me)
+                }
+            }
+    }
+
+    @ViewBuilder
+    private func sectionView(_ section: AppSection) -> some View {
         switch section {
         case .chores: ChoresView(household: household, me: me)
         case .review: ReviewView(household: household, me: me)
