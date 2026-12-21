@@ -18,5 +18,5 @@ subscription renews, under Family in the app.
   approving chores picks up again when you resubscribe.
 
 ## Your family's data
-Everything lives in your own iCloud account. Read the [privacy policy](https://www.withsasquatch.com/SameGoat/privacy/)
+Everything lives in your own iCloud account. Read the [privacy policy](https://software.withsasquatch.com/samegoat/privacy/)
 to see what's stored and how to delete it.
