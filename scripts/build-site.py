@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Builds the small public site (a landing page and the privacy policy) from docs/.
+"""Builds the small public site (a landing page, the privacy policy and support) from docs/.
 
     python3 scripts/build-site.py <output-dir>
 
 The output is what the gh-pages branch serves, so only these pages are public; the rest of
-docs/ stays out of it. The policy page is rendered from docs/app-store/privacy-policy.md, so
-edit that file and rebuild rather than editing the HTML.
+docs/ stays out of it. The policy and support pages are rendered from
+docs/app-store/privacy-policy.md and docs/app-store/support.md, so edit those files and rebuild
+rather than editing the HTML.
 """
 import html
 import re
@@ -56,7 +57,7 @@ def inline(text):
     text = html.escape(text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<!\w)_(.+?)_(?!\w)", r"<em>\1</em>", text)
-    text = re.sub(r"\[(.+?)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', text)
+    text = re.sub(r"\[(.+?)\]\(((?:https?://|mailto:)[^)\s]+)\)", r'<a href="\2">\1</a>', text)
     return re.sub(r"(?<![\"'>=])(https?://[^\s<)]+[^\s<).,])", r'<a href="\1">\1</a>', text)
 
 
@@ -92,17 +93,24 @@ def markdown(source):
 
 
 policy = (ROOT / "docs/app-store/privacy-policy.md").read_text()
+support = (ROOT / "docs/app-store/support.md").read_text()
 if OUT.exists():
     for child in OUT.iterdir():
         if child.name != ".git":
             shutil.rmtree(child) if child.is_dir() else child.unlink()
 (OUT / "privacy").mkdir(parents=True, exist_ok=True)
+(OUT / "support").mkdir(parents=True, exist_ok=True)
 shutil.copy(ROOT / "docs/brand/icon.png", OUT / "icon.png")
 (OUT / ".nojekyll").write_text("")
 
 (OUT / "privacy/index.html").write_text(page(
     "Same Goat privacy policy", markdown(policy),
     "What Same Goat stores, where it lives, and what it never does. Short version: your family's data stays with your family.",
+    depth=1))
+
+(OUT / "support/index.html").write_text(page(
+    "Same Goat support", markdown(support),
+    "How to reach Same Goat, manage the family subscription, and find your data.",
     depth=1))
 
 landing = """
@@ -114,7 +122,8 @@ and everyone pitches in. It works on iPhone, iPad and Mac.</p>
 There are no ads, no tracking, no AI services and no accounts to create.</p>
 <p><a href="privacy/">Read the privacy policy</a></p>
 </div>
-<p>Questions or ideas? <a href="https://github.com/beauregardhenry/SameGoat/issues">Open an issue</a>.</p>
+<p>Questions or ideas? <a href="support/">Get support</a> or email
+<a href="mailto:samegoat@withsasquatch.com">samegoat@withsasquatch.com</a>.</p>
 """
 (OUT / "index.html").write_text(page("Same Goat: Family Chores", landing,
     "Same Goat is a private chore chart for families. Kids earn points, parents confirm, and everyone pitches in."))

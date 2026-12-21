@@ -1,6 +1,6 @@
 # Same Goat privacy policy
 
-_Last updated: December 12, 2026_
+_Last updated: December 21, 2026_
 
 Same Goat is a chore chart for families. This policy explains what happens to the information
 you put into it. The short version: it stays with your family.
@@ -51,4 +51,4 @@ name → iCloud → Manage Account Storage → Same Goat. Leaving a shared house
 iCloud sharing options removes your access to it.
 
 ## Contact
-Questions: open an issue at https://github.com/beauregardhenry/SameGoat/issues.
+Questions: email [samegoat@withsasquatch.com](mailto:samegoat@withsasquatch.com).
