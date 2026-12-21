@@ -9,7 +9,7 @@ struct SubscriptionView: View {
     @Environment(\.dismiss) private var dismiss
 
     static let termsURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
-    static let privacyURL = URL(string: "https://www.withsasquatch.com/SameGoat/privacy/")!
+    static let privacyURL = URL(string: "https://software.withsasquatch.com/samegoat/privacy/")!
 
     var body: some View {
         SubscriptionStoreView(productIDs: [Subscriptions.productID]) {

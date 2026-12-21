@@ -52,7 +52,7 @@ UNA SUSCRIPCIÓN PARA TODA LA FAMILIA
 Prueba Same Goat gratis durante un mes y luego paga 19,99 US$ al año. Una sola suscripción incluye a todo tu hogar: cada padre, cada niño, cada dispositivo. Se renueva automáticamente salvo que la desactives en los ajustes de tu cuenta de Apple al menos 24 horas antes de que termine el periodo actual. Si termina, no se borra nada: puedes seguir viéndolo todo, y podrás volver a añadir y aprobar tareas cuando te suscribas de nuevo.
 
 Condiciones de uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Política de privacidad: https://www.withsasquatch.com/SameGoat/privacy/
+Política de privacidad: https://software.withsasquatch.com/samegoat/privacy/
 
 ## Keywords (100, comma-separated, no spaces after commas)
 tareas,quehaceres,paga,mesada,niños,familia,recompensas,rutina,puntos,responsabilidad,crianza

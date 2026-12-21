@@ -61,27 +61,29 @@ ONE SUBSCRIPTION FOR THE WHOLE FAMILY
 Try Same Goat free for one month, then $19.99 a year. One subscription covers everyone in your household: every parent, every kid, every device. It renews automatically unless you turn it off in your Apple Account settings at least 24 hours before the end of the current period. If it ends, nothing is deleted; you can still see everything, and adding and approving chores picks up again when you resubscribe.
 
 Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Privacy Policy: https://www.withsasquatch.com/SameGoat/privacy/
+Privacy Policy: https://software.withsasquatch.com/samegoat/privacy/
 
 ## Keywords (100, comma-separated, no spaces after commas)
 chores,chore chart,allowance,kids,family,rewards,routine,mood,projects,responsibility,parenting
 
 ## Support URL
-https://www.withsasquatch.com/SameGoat/support/
+https://software.withsasquatch.com/samegoat/support/
 
 The page gives samegoat@withsasquatch.com as the contact. Send it a test message before
 submitting: App Review checks that the support contact works.
 
 ## Privacy policy URL
-https://www.withsasquatch.com/SameGoat/privacy/
+https://software.withsasquatch.com/samegoat/privacy/
 
-It's served from the `gh-pages` branch, which `scripts/build-site.py` builds from
-docs/app-store/privacy-policy.md and docs/app-store/support.md. To update either page, edit the
-Markdown, then rebuild the site into a checkout of `gh-pages` and push. GitHub Pages serves this
-repository under the www.withsasquatch.com custom domain of the beauregardhenry.github.io site.
+It's served from the `samegoat/` folder of the beauregardhenry/software repository, which
+GitHub Pages serves at software.withsasquatch.com. `scripts/build-site.py` builds that folder from
+docs/app-store/privacy-policy.md and docs/app-store/support.md: edit the Markdown, run
+`python3 scripts/build-site.py <software checkout>/samegoat`, then commit and push the software
+repository. This repository's `gh-pages` branch only holds redirects from the old
+www.withsasquatch.com/SameGoat/ addresses.
 
 ## Marketing URL (optional)
-https://www.withsasquatch.com/SameGoat/
+https://software.withsasquatch.com/samegoat/
 
 ## App Privacy ("nutrition label")
 Data Not Collected. Household data is stored in the user's iCloud (CloudKit private and shared

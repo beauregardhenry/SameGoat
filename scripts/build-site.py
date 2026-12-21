@@ -3,8 +3,9 @@
 
     python3 scripts/build-site.py <output-dir>
 
-The output is what the gh-pages branch serves, so only these pages are public; the rest of
-docs/ stays out of it. The policy and support pages are rendered from
+The output goes in the samegoat/ folder of the beauregardhenry/software repository, which
+GitHub Pages serves at https://software.withsasquatch.com/samegoat/, so only these pages are
+public; the rest of docs/ stays out of it. The policy and support pages are rendered from
 docs/app-store/privacy-policy.md and docs/app-store/support.md, so edit those files and rebuild
 rather than editing the HTML.
 """
