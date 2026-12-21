@@ -79,8 +79,9 @@ It's served from the `samegoat/` folder of the beauregardhenry/software reposito
 GitHub Pages serves at software.withsasquatch.com. `scripts/build-site.py` builds that folder from
 docs/app-store/privacy-policy.md and docs/app-store/support.md: edit the Markdown, run
 `python3 scripts/build-site.py <software checkout>/samegoat`, then commit and push the software
-repository. This repository's `gh-pages` branch only holds redirects from the old
-www.withsasquatch.com/SameGoat/ addresses.
+repository. The old www.withsasquatch.com/SameGoat/ addresses (build 6's privacy link) redirect
+from a `SameGoat/` folder in the beauregardhenry.github.io repository. Since this repository was
+renamed to `samegoat`, its `gh-pages` branch serves redirects at www.withsasquatch.com/samegoat/.
 
 ## Marketing URL (optional)
 https://software.withsasquatch.com/samegoat/
